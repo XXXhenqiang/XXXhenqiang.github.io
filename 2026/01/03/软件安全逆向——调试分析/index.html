@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>软件安全逆向——调试分析 | Luxsie's Livehouse</title><meta name="author" content="Luxsie"><meta name="copyright" content="Luxsie"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="调试分析可理解 PE：win32平台下的可执行文件数据格式(.exe，.dll)  加壳全称为可执行程序资源压缩 加壳工具：分为压缩类和加密类 附加在原程序上的解压程序的作用过程：通过Windows加载器载入内存后，先于原始程序执行，得到控制权；执行过程中对原始程序进行解密，还原，还原完成后再把控制权交还给原始程序，执行原来的代码程序。 Windows系统是哟个的处理器存取模式及对应的内存层面：用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="软件安全逆向——调试分析">
+<meta property="og:url" content="http://luxsie.top/2026/01/03/%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E9%80%86%E5%90%91%E2%80%94%E2%80%94%E8%B0%83%E8%AF%95%E5%88%86%E6%9E%90/index.html">
+<meta property="og:site_name" content="Luxsie&#39;s Livehouse">
+<meta property="og:description" content="调试分析可理解 PE：win32平台下的可执行文件数据格式(.exe，.dll)  加壳全称为可执行程序资源压缩 加壳工具：分为压缩类和加密类 附加在原程序上的解压程序的作用过程：通过Windows加载器载入内存后，先于原始程序执行，得到控制权；执行过程中对原始程序进行解密，还原，还原完成后再把控制权交还给原始程序，执行原来的代码程序。 Windows系统是哟个的处理器存取模式及对应的内存层面：用">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png">
+<meta property="article:published_time" content="2026-01-02T22:00:00.000Z">
+<meta property="article:modified_time" content="2026-01-02T23:00:00.000Z">
+<meta property="article:author" content="Luxsie">
+<meta property="article:tag" content="PE file">
+<meta property="article:tag" content="cracking">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "软件安全逆向——调试分析",
+  "url": "http://luxsie.top/2026/01/03/%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E9%80%86%E5%90%91%E2%80%94%E2%80%94%E8%B0%83%E8%AF%95%E5%88%86%E6%9E%90/",
+  "image": "https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png",
+  "datePublished": "2026-01-02T22:00:00.000Z",
+  "dateModified": "2026-01-02T23:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Luxsie",
+      "url": "http://luxsie.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="https://i.postimg.cc/d32rGyQd/data-encryption.png"><link rel="canonical" href="http://luxsie.top/2026/01/03/%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E9%80%86%E5%90%91%E2%80%94%E2%80%94%E8%B0%83%E8%AF%95%E5%88%86%E6%9E%90/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":230,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-right"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '软件安全逆向——调试分析',
+  isHighlightShrink: true,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div id="web_bg" style="background-image: url(https://i.postimg.cc/DfM89M92/哲风壁纸_倒挂_城市_数字艺术.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/Vs3vDHrt/4fb32ba9a82e6a835982f82531a9b751.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">20</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group hide"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About me</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/nrcpXPXn/icons8_spiderman_24.png" alt="Logo"><span class="site-name">Luxsie's Livehouse</span></a><a class="nav-page-title" href="/"><span class="site-name">软件安全逆向——调试分析</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><!--span= ' ' + _p('search.title')--></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group hide"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About me</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">软件安全逆向——调试分析</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-01-02T22:00:00.000Z" title="Created 2026-01-03 06:00:00">2026-01-03</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-01-02T23:00:00.000Z" title="Updated 2026-01-03 07:00:00">2026-01-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Software-Safety/">Software Safety</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">Word Count:</span><span class="word-count">1.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">Reading Time:</span><span>3mins</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="调试分析"><a href="#调试分析" class="headerlink" title="调试分析"></a>调试分析</h2><h3 id="可理解"><a href="#可理解" class="headerlink" title="可理解"></a>可理解</h3><blockquote>
+<p>PE：win32平台下的可执行文件数据格式(.exe，.dll)</p>
+</blockquote>
+<h4 id="加壳"><a href="#加壳" class="headerlink" title="加壳"></a>加壳</h4><p>全称为可执行程序资源压缩</p>
+<p>加壳工具：分为压缩类和加密类</p>
+<p>附加在原程序上的解压程序的作用过程：通过Windows加载器载入内存后，先于原始程序执行，得到控制权；执行过程中对原始程序进行解密，还原，还原完成后再把控制权交还给原始程序，执行原来的代码程序。</p>
+<p>Windows系统是哟个的处理器存取模式及对应的内存层面：用户模式（虚拟内存地址）和内核模式（物理内存地址）。</p>
+<p>程序从虚地址到实地址（物理内存地址）的转换过程称为程序的<strong>再定位</strong></p>
+<h4 id="存放差异"><a href="#存放差异" class="headerlink" title="存放差异"></a>存放差异</h4><p>PE文件中的数据<strong>按照磁盘数据标准</strong>存放，当一个数据节不足0x200时，空位会被0x00填充，超出时会将下一个0x200分配给这个节使用，因此文件中的数据节大小永远是0x200的1整数倍；</p>
+<p>PE文件中的数据<strong>按照内存数据标准</strong>存放，以0x1000字节为基本单位组织，空位以0x00补全，超出把下一节分配给它，文件中的数据总是0x1000的整数倍；</p>
+<p>x64dbg快捷键：</p>
+<p>F2  设断点   F8单步步过（不进入）  F7单步步过（会步入子程序）  F9  运行   F4运行到选定位置</p>
+<h3 id="需掌握"><a href="#需掌握" class="headerlink" title="需掌握"></a>需掌握</h3><h4 id="PE文件格式"><a href="#PE文件格式" class="headerlink" title="PE文件格式"></a>PE文件格式</h4><ul>
+<li><input disabled="" type="checkbox"> 在程序被执行时，操作系统会按照PE文件格式的约定去相应地方准确定位各种类型的资源并分别装入内存的不同区域；</li>
+<li><input disabled="" type="checkbox"> 将可执行文件分成若干数据节，<ul>
+<li>rsrc：存放程序的资源；</li>
+<li>text：存放编译产生的二进制机器代码</li>
+<li>idata：导入表，放可执行文件用到的外部函数与文件信息</li>
+<li>data：初始化数据模块，宏定义，初始变量啥的</li>
+</ul>
+</li>
+</ul>
+<h4 id="进程空间"><a href="#进程空间" class="headerlink" title="进程空间"></a>进程空间</h4><p>PE对应的进程支配了自己独立的4GB虚拟空间（此空间中定位的地址称为虚拟地址）；如今可访问内存已突破4GB限制，但是独立的进程拥有独立的虚拟地址空间的内存管理机制还在沿用。</p>
+<h4 id="PE文件与虚拟地址间的映射关系"><a href="#PE文件与虚拟地址间的映射关系" class="headerlink" title="PE文件与虚拟地址间的映射关系"></a>PE文件与虚拟地址间的映射关系</h4><ul>
+<li><input disabled="" type="checkbox"> 相对虚拟地址(RVA)：虚拟地址相对于装载基址的偏移量</li>
+<li><input disabled="" type="checkbox"> 文件偏移地址（FO）：PE文件中的<strong>数据在文件中的地址</strong>，是相对于文件开头的偏移量</li>
+<li><input disabled="" type="checkbox"> 虚拟地址（VA）：PE文件中的数据被装入内存后的地址（VA&#x3D;IB+RVA）</li>
+<li><input disabled="" type="checkbox"> 装载基址（IB）：PE文件装入内存时的基地址</li>
+</ul>
+<h4 id="PE文件代码注入【实验考察】"><a href="#PE文件代码注入【实验考察】" class="headerlink" title="PE文件代码注入【实验考察】"></a>PE文件代码注入【实验考察】</h4><blockquote>
+<p>注入的PE文件中需包含Printf函数</p>
+</blockquote>
+<ul>
+<li><input disabled="" type="checkbox"> 使用x32dbg打开PE文件，记录程序入口地址（如0x0041101e,有<code>&lt;EntryPoint&gt;</code>的提示）</li>
+<li><input disabled="" type="checkbox"> 在main函数中的空白位置（cc，如00411400），右键选择二进制，进入“编辑”</li>
+<li><input disabled="" type="checkbox"> 在弹出窗口输入“you are injected”</li>
+<li><input disabled="" type="checkbox"> 选中更新部分，右键“分析”，将选区视为“ASCII”</li>
+<li><input disabled="" type="checkbox"> 在“！”的下一行改为十六进制的00（字符串结束符）</li>
+<li><input disabled="" type="checkbox"> 在00下一行（或其他空位）按空格，依次输入</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">push 0x00411400      ;字符串地址</span><br><span class="line">call printf          ;调用printf函数</span><br><span class="line">jmp 0x0041101e       ;返回程序入口点</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><input disabled="" type="checkbox"> 记录下新输入的这个<code>push</code>的地址（如0x00411412）选择“补丁”保存修补文件</li>
+<li><input disabled="" type="checkbox"> 用LoadPE打开修补文件，更改程序入口点<code>EntryPoint</code>为<code>0x00011412</code>（因为要减去IB，IB此时假定为0x00400000），点击<code>save</code>，即成功</li>
+</ul>
+<h4 id="软件破解【实验考察】"><a href="#软件破解【实验考察】" class="headerlink" title="软件破解【实验考察】"></a>软件破解【实验考察】</h4><p>对于一个字符串输入的.exe文件，利用x32dbg打开，右键“搜索字符串”</p>
+<h5 id="破解方式一"><a href="#破解方式一" class="headerlink" title="破解方式一"></a>破解方式一</h5><p>定位出错信息行代码（’wrong()…’），双击跳转，可找到对应的push命令地址如（0x00411B61），发现其核心分支判断依据为</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">test eax,eax     ;仅在eax为0时ZF=1，否则置0；若ZF=1，则je跳转到00411B61，执行输出wrong语句</span><br><span class="line">je test1.411B61</span><br></pre></td></tr></table></figure>
+
+<p>因此直接将je指令改为jne，则程序截然相反，即输入错误密码，但进入验证成功分支</p>
+<p>此时并未真正修改，还是需要打补丁</p>
+<h5 id="破解方式二"><a href="#破解方式二" class="headerlink" title="破解方式二"></a>破解方式二</h5><p>进入主函数，发现在call的位置验证密码用的verifyPwd函数，双击进入，在<code>mov eax,dword ptr ss:[ebp+8]</code>处开始更改，将其修改为’mov eax ,1’（取消其验证功能）并把其到<code>pop edi</code>之间的代码全都改为<code>nop</code>（右键二进制，选NOP填充），即可成功破解。</p>
+<hr>
+<p>第四章  结</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://luxsie.top">Luxsie</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://luxsie.top/2026/01/03/%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E9%80%86%E5%90%91%E2%80%94%E2%80%94%E8%B0%83%E8%AF%95%E5%88%86%E6%9E%90/">http://luxsie.top/2026/01/03/%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E9%80%86%E5%90%91%E2%80%94%E2%80%94%E8%B0%83%E8%AF%95%E5%88%86%E6%9E%90/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/PE-file/">PE file</a><a class="post-meta__tags" href="/tags/cracking/">cracking</a></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/01/04/%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E9%80%86%E5%90%91%E2%80%94%E2%80%94%E6%BA%A2%E5%87%BA%E6%BC%8F%E6%B4%9E/" title="软件安全逆向——溢出漏洞"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">软件安全逆向——溢出漏洞</div></div><div class="info-2"><div class="info-item-1">溢出漏洞可了解漏洞也称为脆弱性【Vulnerability】 缓冲区：一块连续的内存区域，用于存放程序运行时加载到内存的运行代码和数据 缓冲区溢出：程序运行时，向固定大小的缓冲区写入超过其容量的数据，多余的数据会越过缓冲区的边界覆盖相邻内存空间从而造成溢出 造成缓冲区溢出的根本原因：缺乏类型安全功能的程序设计语言（C\C++等）处于效率的考虑，部分函数不对数组边界条件和函数指针引用等进行边界检查。（未对缓冲区边界进行检查） 对于单字节溢出，必须利用其函数中首个变量 堆溢出漏洞C语言中，堆通过malloc命令申请堆空间 123456char bufchar[100];//20 字节本身不满足 16/32/64 字节对齐,向上取整为 32；同时malloc本身带16字节char* buf1 = (char*)malloc(20);  char* buf2 = (char*)malloc(20);/*因为有效区起始地址要满足32地址对齐，因此buf2会从下一个32字节块开始分配，这也就导致两个buf起始地址会相差64字节*/diff = (long long)buf2-(long lo...</div></div></div></a><a class="pagination-related" href="/2026/01/01/C%E7%AD%91%E5%9F%BA%E2%80%94%E2%80%94%E5%87%BD%E6%95%B0%E5%88%A9%E7%94%A8/" title="C筑基——函数利用"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">C筑基——函数利用</div></div><div class="info-2"><div class="info-item-1">函数利用 一个程序即由一个main函数和若干其他用户自定义函数（完成特定功能的程序模块）组成； 通过定义函数创建可被重复使用的代码以简化程序 分类：库函数（系统提供）+自定义函数（用户按需定义）  定义函数的一般形式1）无参函数版（[]表示可省略）执行时无需从主调函数调用数据进来 123456/*这都是例子哈哈哈哈哈*/int Luxsie([void])  //如果主调函数不需要这个函数返回值，则直接写成void Luxsie()【不带return语句】&#123;    int x=727;           //声明部分    cout&lt;&lt;x&lt;&lt;endl;      //执行部分&#125;   2）有参数版执行时需接收来自主调函数传来的数据，实参与形参的类型必须相同或者是相容的； 相容的意思就是float b可以直接转成int x，然后b顺利送到形参x； 字符型与整型可以互相通用。 12345678910111213141516171819/*实参：须有确定值，以能有东西赋给形参形参： 定义时必须在首部的括号内指明类型实参与形参的传递是单向的，调...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/Vs3vDHrt/4fb32ba9a82e6a835982f82531a9b751.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Luxsie</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">24</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">20</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/XXXhenqiang"><i class="fab fa-github"></i><span>Who I am?</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/XXXhenqiang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:3107466335@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">We seem to have met somewhere before.</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%83%E8%AF%95%E5%88%86%E6%9E%90"><span class="toc-number">1.</span> <span class="toc-text">调试分析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%AF%E7%90%86%E8%A7%A3"><span class="toc-number">1.1.</span> <span class="toc-text">可理解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8A%A0%E5%A3%B3"><span class="toc-number">1.1.1.</span> <span class="toc-text">加壳</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AD%98%E6%94%BE%E5%B7%AE%E5%BC%82"><span class="toc-number">1.1.2.</span> <span class="toc-text">存放差异</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9C%80%E6%8E%8C%E6%8F%A1"><span class="toc-number">1.2.</span> <span class="toc-text">需掌握</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#PE%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F"><span class="toc-number">1.2.1.</span> <span class="toc-text">PE文件格式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%9B%E7%A8%8B%E7%A9%BA%E9%97%B4"><span class="toc-number">1.2.2.</span> <span class="toc-text">进程空间</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#PE%E6%96%87%E4%BB%B6%E4%B8%8E%E8%99%9A%E6%8B%9F%E5%9C%B0%E5%9D%80%E9%97%B4%E7%9A%84%E6%98%A0%E5%B0%84%E5%85%B3%E7%B3%BB"><span class="toc-number">1.2.3.</span> <span class="toc-text">PE文件与虚拟地址间的映射关系</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#PE%E6%96%87%E4%BB%B6%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5%E3%80%90%E5%AE%9E%E9%AA%8C%E8%80%83%E5%AF%9F%E3%80%91"><span class="toc-number">1.2.4.</span> <span class="toc-text">PE文件代码注入【实验考察】</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BD%AF%E4%BB%B6%E7%A0%B4%E8%A7%A3%E3%80%90%E5%AE%9E%E9%AA%8C%E8%80%83%E5%AF%9F%E3%80%91"><span class="toc-number">1.2.5.</span> <span class="toc-text">软件破解【实验考察】</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%A0%B4%E8%A7%A3%E6%96%B9%E5%BC%8F%E4%B8%80"><span class="toc-number">1.2.5.1.</span> <span class="toc-text">破解方式一</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%A0%B4%E8%A7%A3%E6%96%B9%E5%BC%8F%E4%BA%8C"><span class="toc-number">1.2.5.2.</span> <span class="toc-text">破解方式二</span></a></li></ol></li></ol></li></ol></li></ol></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Luxsie</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="Toggle Between Traditional and Simplified Chinese">繁</button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="23" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-nest.min.js"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/metingjs/dist/Meting.min.js"></script><script async data-pjax src="/"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="Search for Posts" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
