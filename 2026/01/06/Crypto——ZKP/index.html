@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Crypto——ZKP | Luxsie's Livehouse</title><meta name="author" content="Luxsie"><meta name="copyright" content="Luxsie"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="Zero-Knowledge Proof Notation and Vocabulary 零知识证明：允许证明者证明其掌握某种特定知识，同时不泄露该知识的任何附加信息的一种密码协议  Camenisch-Stadler notation 一种旨在简易表明零知识证明方案的方法:$$ZKPoK_x{(w): \mathfrak{L}(w:x) }$$其中， 值 x 被称为“statement.”：它由">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Crypto——ZKP">
+<meta property="og:url" content="https://luxsierose.vercel.app/2026/01/06/Crypto%E2%80%94%E2%80%94ZKP/index.html">
+<meta property="og:site_name" content="Luxsie&#39;s Livehouse">
+<meta property="og:description" content="Zero-Knowledge Proof Notation and Vocabulary 零知识证明：允许证明者证明其掌握某种特定知识，同时不泄露该知识的任何附加信息的一种密码协议  Camenisch-Stadler notation 一种旨在简易表明零知识证明方案的方法:$$ZKPoK_x{(w): \mathfrak{L}(w:x) }$$其中， 值 x 被称为“statement.”：它由">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png">
+<meta property="article:published_time" content="2026-01-05T19:00:00.000Z">
+<meta property="article:modified_time" content="2025-01-05T23:00:00.000Z">
+<meta property="article:author" content="Luxsie">
+<meta property="article:tag" content="crypto">
+<meta property="article:tag" content="ZKP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Crypto——ZKP",
+  "url": "https://luxsierose.vercel.app/2026/01/06/Crypto%E2%80%94%E2%80%94ZKP/",
+  "image": "https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png",
+  "datePublished": "2026-01-05T19:00:00.000Z",
+  "dateModified": "2025-01-05T23:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Luxsie",
+      "url": "https://luxsierose.vercel.app"
+    }
+  ]
+}</script><link rel="shortcut icon" href="https://i.postimg.cc/d32rGyQd/data-encryption.png"><link rel="canonical" href="https://luxsierose.vercel.app/2026/01/06/Crypto%E2%80%94%E2%80%94ZKP/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":230,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-right"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Crypto——ZKP',
+  isHighlightShrink: true,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/luxsie.css"><!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head><body><div id="web_bg" style="background-image: url(https://i.postimg.cc/DfM89M92/哲风壁纸_倒挂_城市_数字艺术.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/Vs3vDHrt/4fb32ba9a82e6a835982f82531a9b751.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">26</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">22</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/recent/"><i class="fa-fw fas fa-pen-nib"></i><span> 近期文章</span></a></div><div class="menus_item"><a class="site-page" href="/research/"><i class="fa-fw fas fa-flask"></i><span> 科研</span></a></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 项目</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/daily/"><i class="fa-fw fas fa-mug-hot"></i><span> 日常</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/nrcpXPXn/icons8_spiderman_24.png" alt="Logo"><span class="site-name">Luxsie's Livehouse</span></a><a class="nav-page-title" href="/"><span class="site-name">Crypto——ZKP</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><!--span= ' ' + _p('search.title')--></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/recent/"><i class="fa-fw fas fa-pen-nib"></i><span> 近期文章</span></a></div><div class="menus_item"><a class="site-page" href="/research/"><i class="fa-fw fas fa-flask"></i><span> 科研</span></a></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 项目</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/daily/"><i class="fa-fw fas fa-mug-hot"></i><span> 日常</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Crypto——ZKP</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-01-05T19:00:00.000Z" title="发表于 2026-01-06 03:00:00">2026-01-06</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2025-01-05T23:00:00.000Z" title="更新于 2025-01-06 07:00:00">2025-01-06</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/blockchain/">blockchain</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1.9k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="Zero-Knowledge-Proof-Notation-and-Vocabulary"><a href="#Zero-Knowledge-Proof-Notation-and-Vocabulary" class="headerlink" title="Zero-Knowledge Proof Notation and Vocabulary"></a>Zero-Knowledge Proof Notation and Vocabulary</h2><blockquote>
+<p>零知识证明：允许证明者证明其掌握某种特定知识，同时不泄露该知识的任何附加信息的一种密码协议</p>
+</blockquote>
+<h3 id="Camenisch-Stadler-notation"><a href="#Camenisch-Stadler-notation" class="headerlink" title="Camenisch-Stadler notation"></a>Camenisch-Stadler notation</h3><p> 一种旨在简易表明零知识证明方案的方法:<br>$$<br>ZKPoK_x{(w): \mathfrak{L}(w:x) }<br>$$<br>其中，</p>
+<p>值 x 被称为“statement.”：它由公开信息构成，证明者和验证者均知晓；</p>
+<p>值 w 被称为“ witness.”：通常是秘密信息，仅为证明者所知，对验证者保密;</p>
+<p> 值L 被称为“ the language”，NP语言，代表陈述和见证必须满足的条件。</p>
+<blockquote>
+<p>NP语言，即对每一个“通过”的例子，都存在一个可被快速验证的证明，即$x\in \mathfrak{L}\leftrightarrow \exists w\space s.t.V(x,w)&#x3D;1$</p>
+</blockquote>
+<p>大致而言，这表示“我知晓一个w，使得条件L(w,x)对w和x成立。”</p>
+<p>更多相关词汇：</p>
+<ul>
+<li><p><strong>（Arguments与Proofs）</strong>Arguments仅能抵御计算能力受限（即多项式时间内）的攻击者。若攻击者拥有无限计算能力，恶意证明者便可能在论证方案中欺骗验证者；这种区别通常不具实际意义——毕竟计算能力无限的攻击者本就能破解我们其余的密码学系统；</p>
+</li>
+<li><p><strong>（Proof of Knowledge与Computationally Sound）</strong>许多statements具有显而易见的真实性。例如，对于任意一个digest h，在数学上极可能存在某个preimage w 使得 H(w) &#x3D; h，但问题在于存在不等于可计算，即虽然这样的w大概率存在，但对于给定的h，仅通过计算几乎不可能直接找到它。因此我们通常关注的是证明者是否真的“知道”这个w，但“知道”的含义难以形式化定义。我们通过要求对证明者可做修改或交互，以是否能生成一个有效的w，来形式化，若能,则该证明就是一个PoK（Proof of Konwledge）；</p>
+</li>
+<li><p><strong>(Interactive与Non-Interactive)</strong> 交互式证明需要验证者与证明者之间进行消息往返，在非交互式证明中，证明者生成单条消息（proof），验证者直接验证该消息。</p>
+<p>在以下定义中，我们将证明者P和验证者V定义为交互式进程（类似图灵机，但它们也可轮流向对方发送消息）。并使用$exec_v[P\leftrightarrow V]$来表示Verifier的最终输出；用$view_v[P\leftrightarrow V]$表示验证者V在整个交互过程中可“看到”的一切，包括自己用的随机数，接受的消息，中间计算状态等。</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+<strong>定理</strong>——对于$ZKPoK_x$方案对关系$ \mathfrak{L}$零知识证明中的prover和verifier满足以下关系：</p>
+<p>1.（正确性）当正确的P与正确的V进行交互，$exec_v[P(x,w)\leftrightarrow V(x)]&#x3D;1$​；</p>
+<p>2.（零知识性）存在一个simulator S（只知道公开输出x）对于任意的$(w,x)\in \mathfrak{L}$（也就是P发来的一个合法对）的结果输出S(x)与V的输出$view_v[P(w,x)\leftrightarrow V(x)]$在统计上式不可区分的;【就是说这个S会生成一段假的交互记录，通过统计发现与真实的不可区分，因此来说明没有在交互过程中泄露任何w的信息】</p>
+<p>3.(知识证明) 对于任意策略可回溯的攻击者A（扮演prover，允许在安全证明中多次运行并回到某个状态，且可随机挑战并再跑一次），满足$exec_V[A ↔V(x)] &#x3D; 1$，存在extractor E(可以用这个算法E访问A，通过运行、重放、重启等操作，最终抽取出一个w)使得$E(x,A) &#x3D; w$成立，那么这个$(x,w) ∈ \mathfrak{L}$的概率极高【就是说如果它总是能猜对，那肯定他是知道正确w的】</p>
+</li>
+</ul>
+<h2 id="Groups"><a href="#Groups" class="headerlink" title="Groups"></a>Groups</h2><blockquote>
+<p>由一个元素集合及其上的一个二元运算组成，改运算在集合内是封闭的，并满足结合律，单位元和逆元等基本代数性质。这种抽象定义允许密码学协议在不依赖具体数值表示的前提下统一描述基于不同数学结构的构造</p>
+</blockquote>
+<p>满足以下性质：</p>
+<ul>
+<li><strong>（Identify）</strong>：单位元，存在$e \in G$使得$a\cdot e&#x3D;e\cdot a&#x3D;a$；</li>
+<li><strong>（associativity）</strong>：结合律，即$(a\cdot b)\cdot c&#x3D;a\cdot(b\cdot c) $；</li>
+<li>**(inverse)**：逆元，对任意a，存在$a^{-1}$使得$a\cdot a^{-1} &#x3D; e$。</li>
+</ul>
+<p>例如，$\mathbb{Z} _p$就是一个模p的加法群，元素从0到(p-1)；</p>
+<p>群的大小用$|G|$来表示，表示群内有多少元素，在密码学中群的大小通常由安全参数决定；</p>
+<p>循环群即$<g>$，g为生成元，对于任意元素都能写成$X&#x3D;g^x,x\in \mathbb{Z}_{|G|}$；</p>
+<p>素数阶群即$|G|&#x3D;p是素数$，除单位元外所有元素都是生成元（在安全分析中最干净）</p>
+<h4 id="离散对数问题（DLP）"><a href="#离散对数问题（DLP）" class="headerlink" title="离散对数问题（DLP）"></a>离散对数问题（DLP）</h4><p>在群的基础上，已知$X&#x3D;g^x,g$求x，在选定的群中此问题被认为是在计算上不可行的（更何况基本上g也不不知道）；</p>
+<h4 id="secp256k1"><a href="#secp256k1" class="headerlink" title="secp256k1"></a>secp256k1</h4><p>一个元素约256bit的椭圆曲线群，最常被比特币和以太坊使用。</p>
+<h2 id="Sigma-Protocols-for-knowledge-of-discrete-log"><a href="#Sigma-Protocols-for-knowledge-of-discrete-log" class="headerlink" title="Sigma Protocols  for knowledge of discrete log"></a>Sigma Protocols  for knowledge of discrete log</h2><p>在这里，展示一个用于证明方案$ ZKPoK_A{(a) : g^a&#x3D; A} $​的协议，其中 g 是一个素数阶 p 的群 G 的生成元。</p>
+<blockquote>
+<p>这是一个经典的Schnorr离散对数知识证明</p>
+</blockquote>
+<h3 id="交互式"><a href="#交互式" class="headerlink" title="交互式"></a>交互式</h3><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/kgrhSRx3/b9bb77bc2a88262522784cdfc527ecfe.png"></p>
+<ul>
+<li><p><input disabled="" type="checkbox"> 
+第一步：Commitment(承诺)</p>
+<p>Prover随机选$k\overset{$}{\leftarrow}  \mathbb{Z}_p$，计算$K&#x3D;g^k$,把K发给Verifier;</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+第二步：Challenge(挑战)</p>
+<p>Verifier随机选$c\overset{$}{\leftarrow}  \mathbb{Z}_p$，把c发回给Prover;</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+第三步：Response(回应)</p>
+<p>Prover计算$s&#x3D;k+ca(mod\space p)$，之后把s发回给Verifier;【因为$K&#x3D;g^k,A&#x3D;g^a$】</p>
+<p>Verifier检查$g^s\overset{?}{&#x3D;} K\cdot A^c$。</p>
+</li>
+</ul>
+<p>因此，</p>
+<h5 id="正确性检验："><a href="#正确性检验：" class="headerlink" title="正确性检验："></a>正确性检验：</h5><p>若$g^s&#x3D;g^{k+ca}&#x3D;g^k(g^a)^c&#x3D;KA^c$​,也就是说若Prover是诚实的那这个等式一定成立；</p>
+<h5 id="知识证明检验："><a href="#知识证明检验：" class="headerlink" title="知识证明检验："></a>知识证明检验：</h5><p>若一个证明者用同一个K，回答两个不同的挑战c和c’，那么就能解出a：</p>
+<p>已知$s&#x3D;k+ca,s’&#x3D;k+c’a$，两式相减，另$s-s’&#x3D;(c-c’)a$，有$a&#x3D;\frac{s-s’}{c-c’} $</p>
+<p>所以最终$A&#x3D;g^{\frac{s-s’}{c-c’}}$.</p>
+<h5 id="零知识检验："><a href="#零知识检验：" class="headerlink" title="零知识检验："></a>零知识检验：</h5><p>我们设定这个Simulator S能够同时生成挑战和承诺，对于一个给定的承诺A:</p>
+<p>S随机选$c\overset{$}{\leftarrow}  \mathbb{Z}_p,s\overset{$}{\leftarrow}  \mathbb{Z}_p$，定义$K:&#x3D;g^s&#x2F;g^c$;此时c和s是随机的，K是被唯一确定的，Verifier此时无法区分是否真的跑了一次协议，即Verifier没有直接收到任何关于a的信息，零知识性得证。</p>
+<h3 id="非交互式"><a href="#非交互式" class="headerlink" title="非交互式"></a>非交互式</h3><blockquote>
+<p>引入了随机预言机H设定实现非交互式证明，代替了来自Verifier的challenge环节，这种技巧被称为”Fiat-Shamir”变换【把验证者的challenge换成对承诺的哈希从而变成非交互式】</p>
+</blockquote>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/WbXp5j1b/19decba47ee8f889df5f107df686d14a.png"></p>
+<h4 id="Schnorr签名"><a href="#Schnorr签名" class="headerlink" title="Schnorr签名"></a>Schnorr签名</h4><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/JzZ617Hw/a130b0befe4f2189183b18fa5eda6265.png"></p>
+<p>Signer随机选择$k\overset{$}{\leftarrow}  \mathbb{Z}_p$，计算$K&#x3D;g^k$，生成挑战$c&#x3D;H(K||m)$【把K和消息m拼接起来整体做一次哈希，最终生成定长的比特串】，计算响应s&#x3D;k+ca，输出签名$\sigma &#x3D;(K,s)$​;</p>
+<p>Verifier检查$g^s\overset{?}{&#x3D;} K\cdot A^{H(K||m)}$</p>
+<h2 id="阿巴阿巴"><a href="#阿巴阿巴" class="headerlink" title="阿巴阿巴"></a>阿巴阿巴</h2><p>以上是一些基础的零知识证明相关笔记，之后会衍生出Pinocchio,Gepppetto,libsnark,jSNARK等形式，后续我也会重新整理一下有关SNARK的学习。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://luxsierose.vercel.app">Luxsie</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://luxsierose.vercel.app/2026/01/06/Crypto%E2%80%94%E2%80%94ZKP/">https://luxsierose.vercel.app/2026/01/06/Crypto%E2%80%94%E2%80%94ZKP/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://luxsierose.vercel.app" target="_blank">Luxsie's Livehouse</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/crypto/">crypto</a><a class="post-meta__tags" href="/tags/ZKP/">ZKP</a></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/01/10/C%E7%AD%91%E5%9F%BA%E2%80%94%E2%80%94%E6%95%B0%E7%BB%84/" title="C筑基——数组"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">C筑基——数组</div></div><div class="info-2"><div class="info-item-1">数组 一组有相同数据类型的结构，数据的有序集合，通过下标区分不同变量   减少变量数量 统一的数组名易于理解和使用 可利用循环语句对数组元素进行操作  一维数组 类型名 数组名[常量表达式（数组长度）]  ，如int a[10]，下标是从0开始的，比如这个例子的下标就是0-9 C++不允许用变量作为数组长度  1234567891011/*利用循环语句实现*/#include &lt;iostream&gt;using namespace std;int main()&#123;    int i,a[10];    for(i=0;i&lt;=9;i++)a[i] = i+1;    ...</div></div></div></a><a class="pagination-related" href="/2026/01/04/%E8%BD%AF%E4%BB%B6%E5%AE%89%E5%85%A8%E9%80%86%E5%90%91%E2%80%94%E2%80%94%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/" title="软件安全逆向——漏洞利用"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">软件安全逆向——漏洞利用</div></div><div class="info-2"><div class="info-item-1">漏洞利用可了解堆喷洒技术（Heap Soray）【对没用ASLR的管用】在shellcode前面加上大量的滑板指令(slide code)，组成非常长的注入代码段，向系统申请大量内存，并反复用这个注入代码段去填充； ASLR空间地址分布随机化，将系统关键地址随机化，使攻击者无法获得需要跳转的精确地址 微软从操作系统加载时的地址变化和可执行程序编译时的编译器选项两方面进行实现和完善  系统加载地址变化：当程序将执行文件加载到内存时，操作系统通过将内核模块提供的ASLR功能在原映像基址基础上加一个随机数作为新的映像基址； 编译器选项（DYNAMICBASE）:使用该选项后编译后的程序每次运行...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/12/05/Crypto%E2%80%94%E2%80%94GMR/" title="Crypto——GMR"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-05</div><div class="info-item-2">Crypto——GMR</div></div><div class="info-2"><div class="info-item-1">GMR notation from A Digital Signature Scheme Secure Against Adaptive Chosen-Message Attacks SIAM Journal on Computing, 1988,by  S. Goldwasser, S. Micali, R. Rivest .  在允许的攻击模型下，攻击者成功的概率有多大？ 现代密码学中将安全性通过形式化的安全实验来定义，GMR就是用于描述的一套标准化记号体系。 建模 在GMR体系中，所有实体都会被形式化被建模为概率多项式时间算法（PPT）:  对象1.系统算法：    KeyGen（...</div></div></div></a><a class="pagination-related" href="/2026/02/11/Crypto%E2%80%94%E2%80%94SNARK/" title="Crypto——SNARK"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/1t4QVDKd/98401d008d63a5f84401307379fe66f9.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-02-11</div><div class="info-item-2">Crypto——SNARK</div></div><div class="info-2"><div class="info-item-1">深入浅出SNARKPoly-IOP+PCS&#x3D;SNARK  </div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://i.postimg.cc/Vs3vDHrt/4fb32ba9a82e6a835982f82531a9b751.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Luxsie</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">26</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">22</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/XXXhenqiang"><i class="fab fa-github"></i><span>Who I am?</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/XXXhenqiang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:3107466335@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://bonjour.bio/1pihj2" target="_blank" title="Bonjour"><i class="fas fa-compass" style="color: #7f5af0;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">Welcome to Luxsie's Livehouse.</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Zero-Knowledge-Proof-Notation-and-Vocabulary"><span class="toc-number">1.</span> <span class="toc-text">Zero-Knowledge Proof Notation and Vocabulary</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Camenisch-Stadler-notation"><span class="toc-number">1.1.</span> <span class="toc-text">Camenisch-Stadler notation</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Groups"><span class="toc-number">2.</span> <span class="toc-text">Groups</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%A6%BB%E6%95%A3%E5%AF%B9%E6%95%B0%E9%97%AE%E9%A2%98%EF%BC%88DLP%EF%BC%89"><span class="toc-number">2.0.1.</span> <span class="toc-text">离散对数问题（DLP）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#secp256k1"><span class="toc-number">2.0.2.</span> <span class="toc-text">secp256k1</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Sigma-Protocols-for-knowledge-of-discrete-log"><span class="toc-number">3.</span> <span class="toc-text">Sigma Protocols  for knowledge of discrete log</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%A4%E4%BA%92%E5%BC%8F"><span class="toc-number">3.1.</span> <span class="toc-text">交互式</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%AD%A3%E7%A1%AE%E6%80%A7%E6%A3%80%E9%AA%8C%EF%BC%9A"><span class="toc-number">3.1.0.1.</span> <span class="toc-text">正确性检验：</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%9F%A5%E8%AF%86%E8%AF%81%E6%98%8E%E6%A3%80%E9%AA%8C%EF%BC%9A"><span class="toc-number">3.1.0.2.</span> <span class="toc-text">知识证明检验：</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E9%9B%B6%E7%9F%A5%E8%AF%86%E6%A3%80%E9%AA%8C%EF%BC%9A"><span class="toc-number">3.1.0.3.</span> <span class="toc-text">零知识检验：</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9D%9E%E4%BA%A4%E4%BA%92%E5%BC%8F"><span class="toc-number">3.2.</span> <span class="toc-text">非交互式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#Schnorr%E7%AD%BE%E5%90%8D"><span class="toc-number">3.2.1.</span> <span class="toc-text">Schnorr签名</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%BF%E5%B7%B4%E9%98%BF%E5%B7%B4"><span class="toc-number">4.</span> <span class="toc-text">阿巴阿巴</span></a></li></ol></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Luxsie</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/metingjs/dist/Meting.min.js"></script><script async data-pjax src="/"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
