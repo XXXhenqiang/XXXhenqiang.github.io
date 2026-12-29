@@ -100,6 +100,7 @@ body.lx-home-page #web_bg {
 }
 
 .lx-card {
+  opacity: 0.57;
   width: min(1240px, 100%);
   min-height: min(680px, 88vh);
   margin: auto;
@@ -157,6 +158,49 @@ body.lx-home-page #web_bg {
   background: rgba(127, 90, 240, 0.14);
   color: #7f5af0 !important;
   transform: translateY(-1px);
+}
+
+/* 图标胶囊导航：默认只显示图标，悬停平滑展开文字 */
+.lx-card-nav a.lx-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  color: #26233b !important;
+  white-space: nowrap;
+  transition: background .25s ease, color .25s ease, padding .3s ease, transform .2s ease;
+}
+
+.lx-card-nav a.lx-nav-pill svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.lx-card-nav a.lx-nav-pill .lx-nav-text {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-left: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: max-width .32s ease, opacity .25s ease, margin-left .3s ease;
+}
+
+.lx-card-nav a.lx-nav-pill:hover,
+.lx-card-nav a.lx-nav-pill:focus-visible {
+  background: rgba(127, 90, 240, 0.16);
+  color: #7f5af0 !important;
+  transform: translateY(-1px);
+}
+
+.lx-card-nav a.lx-nav-pill:hover .lx-nav-text,
+.lx-card-nav a.lx-nav-pill:focus-visible .lx-nav-text {
+  max-width: 96px;
+  opacity: 1;
+  margin-left: 8px;
 }
 
 .lx-card-body {
@@ -857,4 +901,430 @@ body.lx-inner-body #page-header .site-name {
   .lx-pub-pos {
     margin-left: 0;
   }
+}
+
+
+/* =========================================================
+   统一液态玻璃舞台（首页 + 五个子页 + 原地展开阅读共用）
+   ========================================================= */
+body.lx-home-page,
+body.lx-inner-body {
+  background: #16161a !important;
+  overflow: hidden !important;
+}
+
+body.lx-inner-body #sidebar,
+body.lx-inner-body #rightside,
+body.lx-inner-body #web_bg,
+body.lx-inner-body #local-search {
+  display: none !important;
+}
+
+.lx-app {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 3.5vw;
+  overflow: hidden;
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #16161a;
+}
+
+.lx-app .lx-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.lx-app .lx-card {
+  height: 86vh;
+  min-height: 0;
+  max-height: 92vh;
+  width: min(1240px, 100%);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0.57;
+  background: rgba(255, 255, 254, 0.66);
+  transition: height .48s cubic-bezier(.22,.85,.25,1), width .48s ease, opacity .42s ease, background .42s ease;
+}
+
+/* 非首页子视图：玻璃框原地向下展开，略微提高不透明度保证列表可读 */
+.lx-card.is-expanded {
+  height: 90vh;
+  width: min(1280px, 100%);
+  opacity: 0.88;
+}
+
+/* 阅读视图：进一步展开并变为更清晰的液态玻璃 */
+.lx-card.is-reading {
+  height: 91vh;
+  opacity: 0.96;
+  background: rgba(255, 255, 254, 0.92);
+}
+
+.lx-app .lx-card-top {
+  flex-shrink: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(127, 90, 240, 0.1);
+}
+
+.lx-nav-pill.is-active-nav {
+  background: #7f5af0 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(127, 90, 240, 0.25);
+}
+
+.lx-nav-pill.is-active-nav .lx-nav-text {
+  max-width: 96px !important;
+  opacity: 1 !important;
+  margin-left: 8px !important;
+}
+
+.lx-stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 10px 12px 2px;
+  transition: opacity .2s ease, transform .25s ease;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(127, 90, 240, 0.35) transparent;
+}
+
+.lx-stage::-webkit-scrollbar {
+  width: 6px;
+}
+.lx-stage::-webkit-scrollbar-thumb {
+  background: rgba(127, 90, 240, 0.32);
+  border-radius: 6px;
+}
+.lx-stage.lx-switching {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* 首页视图在舞台内撑满 */
+.lx-view[data-view-key="home"] {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lx-home-middle {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 36px;
+  flex: 1;
+  padding: 16px 0 22px;
+}
+
+.lx-home-bottom {
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+}
+
+.lx-view-head {
+  margin-bottom: 20px;
+}
+
+.lx-view-head h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #16161a;
+  margin: 0 0 6px;
+  border: none;
+  padding: 0;
+}
+
+.lx-view-head p {
+  color: #4f4b6b !important;
+  font-size: 0.92rem;
+  margin: 0 !important;
+}
+
+/* 覆盖旧列表卡片为半透明白，保持玻璃通透感 */
+.lx-app .lx-post-card {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.lx-app .lx-post-excerpt {
+  color: #4b4766 !important;
+}
+
+.lx-app .lx-tag-group {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.lx-app .lx-tag-pill {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.lx-app .lx-tag-group li a {
+  cursor: pointer;
+}
+
+/* ---------------- 原地展开阅读器 ---------------- */
+.lx-reader {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 8px 40px;
+}
+
+.lx-reader-toolbar {
+  position: sticky;
+  top: -24px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 14px;
+  background: rgba(255, 255, 254, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(127, 90, 240, 0.14);
+  margin-bottom: 24px;
+}
+
+.lx-back-btn {
+  border: none;
+  cursor: pointer;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #7f5af0;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.lx-back-btn:hover {
+  background: #6a46db;
+  transform: translateX(-2px);
+}
+
+.lx-read-stat {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #7f5af0;
+  background: rgba(127, 90, 240, 0.1);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.lx-reader-title {
+  font-size: 1.85rem !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  color: #16161a !important;
+  border: none !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+}
+
+.lx-reader-date {
+  font-size: 0.86rem;
+  color: #6b6785;
+  margin-bottom: 24px;
+}
+
+/* 正文排版增强（基于 Butterfly #article-container 之上） */
+.lx-reader-body {
+  color: #26233b;
+  font-size: 16px;
+  line-height: 1.85;
+  word-break: break-word;
+}
+
+.lx-reader-body img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.lx-reader-body a {
+  color: #7f5af0;
+}
+
+.lx-reader-body blockquote {
+  background: rgba(127, 90, 240, 0.06);
+  border-left-color: #7f5af0 !important;
+  border-radius: 0 10px 10px 0;
+  padding: 10px 18px;
+}
+
+.lx-reader-body table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* 移动端舞台适配 */
+@media (max-width: 900px) {
+  .lx-app {
+    padding: 2.5vh 3vw;
+  }
+  .lx-app .lx-card,
+  .lx-card.is-expanded,
+  .lx-card.is-reading {
+    height: 94vh;
+    max-height: 95vh;
+  }
+  .lx-home-middle {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px 0 12px;
+  }
+  .lx-home-middle .lx-card-right img {
+    width: 140px;
+  }
+  .lx-app .lx-card {
+    padding: 18px 18px 20px;
+  }
+  .lx-reader-title {
+    font-size: 1.4rem !important;
+  }
+}
+
+/* 首页内联 SVG 插画尺寸约束 */
+.lx-card-right svg {
+  width: min(370px, 100%);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 35px rgba(127, 90, 240, 0.16));
+}
+
+/* 阅读器内代码块：深色底衬托 ocean 高亮配色 */
+.lx-reader-body figure.highlight,
+.lx-reader-body pre {
+  background: #1e1e2e !important;
+  color: #cdd6f4;
+  border-radius: 10px;
+  border: 1px solid rgba(22, 22, 26, 0.12);
+}
+.lx-reader-body figure.highlight {
+  padding: 14px 16px !important;
+  overflow-x: auto;
+  margin: 18px 0 !important;
+}
+.lx-reader-body figure.highlight pre {
+  margin: 0 !important;
+  border: none !important;
+  padding: 0 0 0 14px !important;
+  background: transparent !important;
+  line-height: 1.65 !important;
+}
+.lx-reader-body figure.highlight .gutter {
+  background: transparent !important;
+  color: #6c7086 !important;
+  padding-right: 12px !important;
+  border-right: 1px solid rgba(255,255,255,0.08) !important;
+}
+.lx-reader-body figure.highlight table {
+  border: none !important;
+  background: transparent !important;
+  margin: 0 !important;
+}
+.lx-reader-body figure.highlight td,
+.lx-reader-body figure.highlight th {
+  border: none !important;
+}
+
+/* 左上角蜘蛛品牌图标 */
+.lx-card-brand.lx-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 7px;
+  border-radius: 12px;
+  color: #16161a;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+.lx-card-brand.lx-brand-icon svg {
+  transition: transform .25s ease, color .25s ease;
+}
+.lx-card-brand.lx-brand-icon:hover {
+  background: rgba(127, 90, 240, 0.14);
+}
+.lx-card-brand.lx-brand-icon:hover svg {
+  color: #7f5af0;
+  transform: rotate(-10deg) scale(1.06);
+}
+
+/* 首页免滚动 + 底部左图标/右归属地布局 */
+.lx-stage.is-home {
+  overflow: hidden !important;
+  padding: 12px 4px 2px !important;
+}
+.lx-view[data-view-key="home"] {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+.lx-home-middle {
+  padding: 6px 0 12px !important;
+}
+.lx-home-bottom {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100%;
+  padding: 4px 0 2px !important;
+  flex-shrink: 0;
+}
+.lx-app .lx-social-tip {
+  bottom: calc(100% + 10px) !important;
+  top: auto !important;
+}
+.lx-welcome-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #3d3a52;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lx-welcome-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2cb67d;
+  box-shadow: 0 0 0 3px rgba(44, 182, 125, 0.18);
+}
+@media (max-width: 900px) {
+  .lx-home-bottom {
+    flex-direction: column !important;
+    gap: 22px;
+    justify-content: center !important;
+  }
+  .lx-welcome-box {
+    font-size: 0.8rem;
+  }
+}
+
+/* 项目改为一行一个通栏卡片，去掉小字副标题后的标题间距收紧 */
+.lx-proj-grid {
+  grid-template-columns: 1fr !important;
+}
+.lx-view-head {
+  margin-bottom: 16px !important;
 }
